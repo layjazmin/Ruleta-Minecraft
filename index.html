@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="fondo"></div>
+
+    <header class="encabezado">
+        <div class="logo">
+            <span class="logo-icono">⛏️</span>
+            <div>
+                <h1>MINECRAFT</h1>
+                <span>CHALLENGE</span>
+            </div>
+        </div>
+        <div class="etiqueta">¡PONÉ A PRUEBA TUS CONOCIMIENTOS!</div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="introduccion">
+            <p class="sobre-titulo">BIENVENIDO AL MUNDO</p>
+            <h2>¿CUÁNTO SABÉS DE <span>MINECRAFT</span>?</h2>
+            <p class="descripcion">Girá la ruleta, elegí tu desafío y demostrá que sos un verdadero experto.</p>
+        </section>
+
+        <section class="panel-juego">
+
+            <div class="estadisticas">
+                <div class="estadistica">
+                    <span class="estadistica-icono">⭐</span>
+                    <div>
+                        <small>PUNTUACIÓN</small>
+                        <strong id="puntuacion">0</strong>
+                    </div>
+                </div>
+
+                <div class="estadistica">
+                    <span class="estadistica-icono">📜</span>
+                    <div>
+                        <small>RESPONDIDAS</small>
+                        <strong id="respondidas">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ruleta-seccion">
+                <div class="texto-ruleta">
+                    <h3>LA RULETA DEL DESAFÍO</h3>
+                    <p>¿Qué desafío te tocará?</p>
+                </div>
+
+                <div class="ruleta-contenedor">
+                    <div class="flecha"></div>
+                    <div class="ruleta" id="ruleta">
+                        <div class="sector sector-1"><span>SUPERVIVENCIA</span></div>
+                        <div class="sector sector-2"><span>CRAFTEO</span></div>
+                        <div class="sector sector-3"><span>MOBS</span></div>
+                        <div class="sector sector-4"><span>BLOQUES</span></div>
+                        <div class="sector sector-5"><span>MINERALES</span></div>
+                        <div class="sector sector-6"><span>NETHER</span></div>
+                        <div class="centro-ruleta">MC</div>
+                    </div>
+                </div>
+
+                <button class="boton-girar" id="botonGirar">
+                    <span>⟳</span> GIRAR RULETA
+                </button>
+
+                <p class="ayuda-ruleta" id="mensajeRuleta">¡Prepará tus conocimientos!</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <span>⛏️ MINECRAFT CHALLENGE</span>
+            <span>EXPLORÁ · APRENDÉ · SUPERÁ EL DESAFÍO</span>
+        </footer>
+
+    </main>
+
+    <!-- VENTANA DE DESAFÍOS -->
+
+    <div class="modal-fondo" id="modalFondo">
+        <section class="modal" role="dialog" aria-modal="true">
+
+            <div class="modal-encabezado">
+                <div>
+                    <span class="modal-etiqueta">TU DESAFÍO</span>
+                    <h2 id="categoriaTitulo">SUPERVIVENCIA</h2>
+                </div>
+
+                <button class="cerrar-modal" id="cerrarModal" aria-label="Cerrar">✕</button>
+            </div>
+
+            <!-- PREGUNTAS -->
+
+            <div class="modal-contenido" id="contenidoPregunta">
+
+                <div class="numero-pregunta" id="numeroPregunta">PREGUNTA</div>
+
+                <div class="panel-tematico" id="panelTematico">
+                    <div class="tematico-icono">⛏️</div>
+                    <div class="tematico-texto">
+                        <strong>PREPARATE PARA EL DESAFÍO</strong>
+                        <span>Demostrá cuánto sabés de Minecraft.</span>
+                    </div>
+                </div>
+
+                <h3 id="textoPregunta">Pregunta de Minecraft</h3>
+
+                <div class="opciones" id="opciones"></div>
+
+                <p class="resultado" id="resultado"></p>
+
+                <button class="boton-siguiente" id="botonSiguiente" hidden>
+                    SIGUIENTE DESAFÍO →
+                </button>
+
+            </div>
+
+            <!-- DESAFÍO DE CRAFTEO -->
+
+            <div class="modal-contenido crafteo" id="contenidoCrafteo" hidden>
+
+                <div class="numero-pregunta">DESAFÍO DE FABRICACIÓN</div>
+
+                <div class="panel-tematico tematico-crafteo" id="panelTematicoCrafteo">
+                    <div class="tematico-icono">🛠️</div>
+                    <div class="tematico-texto">
+                        <strong>MESA DE TRABAJO</strong>
+                        <span>Combiná correctamente los materiales.</span>
+                    </div>
+                </div>
+
+                <h3 id="objetivoCrafteo">Fabricá una herramienta</h3>
+
+                <p class="instruccion">
+                    Seleccioná un material de tu inventario y después una casilla de la mesa.
+                </p>
+
+                <div class="zona-crafteo">
+
+                    <div class="inventario">
+                        <h4>INVENTARIO</h4>
+                        <div class="materiales" id="materiales"></div>
+                    </div>
+
+                    <div class="mesa">
+                        <h4>MESA DE CRAFTEO</h4>
+                        <div class="rejilla" id="rejilla"></div>
+
+                        <div class="flecha-crafteo">➜</div>
+
+                        <div class="resultado-crafteo" id="resultadoCrafteo">?</div>
+                    </div>
+
+                </div>
+
+                <p class="material-seleccionado" id="materialSeleccionado">
+                    Seleccioná un material.
+                </p>
+
+                <div class="acciones-crafteo">
+                    <button class="boton-secundario" id="limpiarCrafteo">
+                        LIMPIAR MESA
+                    </button>
+
+                    <button class="boton-comprobar" id="comprobarCrafteo">
+                        COMPROBAR
+                    </button>
+                </div>
+
+                <p class="resultado" id="resultadoCrafteoTexto"></p>
+
+                <button class="boton-siguiente" id="siguienteCrafteo" hidden>
+                    SIGUIENTE DESAFÍO →
+                </button>
+
+            </div>
+
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
